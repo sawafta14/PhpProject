@@ -1,0 +1,10 @@
+{
+  "name":"techco",
+  "private":true,
+  "devDependencies":{ "sass":"^1.80.0", "bootstrap":"^5.3.3" },
+  "scripts":{
+    "build:bootstrap":"sass scss/bootstrap-compile.scss:public/assets/css/bootstrap.min.css --style=compressed",
+    "build:css":"sass scss/site.scss:public/assets/css/site.css --style=compressed",
+    "build":"npm run build:bootstrap && npm run build:css"
+  }
+}
