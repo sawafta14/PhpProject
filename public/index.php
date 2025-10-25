@@ -81,12 +81,13 @@ switch (true) {
         (new AdminController)->dashboard();
         break;
 
-    case preg_match('#^/admin/([\w-]+)/?(create|edit/(\d+)|delete/(\d+))?$#', $uri, $m):
-        $resource = $m[1];
-        $action   = $m[2] ?? 'index';
-        $id       = $m[3] ?? $m[4] ?? null;
-        (new AdminResourceController)->handle($resource, $action, $id);
-        break;
+  case preg_match('#^/admin/([\w-]+)(?:/(create|edit|delete)(?:/(\d+))?)?$#', $uri, $m):
+    $resource = $m[1];
+    $action   = $m[2] ?? 'index';
+    $id       = $m[3] ?? null;
+    (new AdminResourceController)->handle($resource, $action, $id);
+    break;
+
 
     default:
         http_response_code(404);

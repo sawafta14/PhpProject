@@ -1,4 +1,4 @@
-<?php /* Home View - Enhanced */ ?>
+<?php /* Home View - Soft & Eye-Friendly */ ?>
 
 <!doctype html>
 <html lang="en" dir="ltr">
@@ -13,28 +13,41 @@
   
 <style>
   :root { 
-    --primary-color: #667eea; 
-    --secondary-color: #d6b5f7ff; 
-    --accent-color: #f093fb;
-    --dark-color: #1a1a2e; 
-    --light-color: #f8f9fa;
-    --card-shadow: 0 10px 40px rgba(102, 126, 234, 0.15);
+    --primary-color: #4a90e2;
+    --primary-dark: #357abd;
+    --primary-light: #6ba3e8;
+    --secondary-color: #7f8c9a;
+    --accent-color: #5dade2;
+    --success-color: #52c41a;
+    --dark-color: #2c3e50;
+    --text-color: #5a6c7d;
+    --light-text: #8895a7;
+    --light-bg: #fafbfc;
+    --lighter-bg: #f5f7fa;
+    --border-color: #e4e7eb;
+    --card-bg: #ffffff;
   }
   
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  * { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+  }
   
   body { 
-    color: var(--dark-color); 
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-color); 
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     overflow-x: hidden;
     background: #fff;
+    line-height: 1.7;
+    font-size: 15px;
   }
 
-  /* Hero Section - Enhanced */
+  /* Hero Section - Soft & Calming */
   .hero-section {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    background: linear-gradient(135deg, #5a9fd4 0%, #6ba3e8 100%);
     color: #fff;
-    padding: 120px 0 140px;
+    padding: 90px 0 110px;
     position: relative;
     overflow: hidden;
   }
@@ -43,15 +56,8 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: 
-      radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
-      radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
-    animation: pulse 15s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 0.5; }
-    50% { opacity: 1; }
+    background: radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+    opacity: 0.7;
   }
 
   .hero-section::after {
@@ -60,8 +66,8 @@
     bottom: -2px;
     left: 0;
     right: 0;
-    height: 100px;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120"><path fill="%23ffffff" d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,64C960,75,1056,85,1152,80C1248,75,1344,53,1392,42.7L1440,32L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"></path></svg>') no-repeat bottom;
+    height: 60px;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80"><path fill="%23ffffff" d="M0,40L48,38C96,36,192,32,288,34C384,36,480,44,576,46C672,48,768,44,864,40C960,36,1056,32,1152,34C1248,36,1344,44,1392,48L1440,52L1440,80L0,80Z"></path></svg>') no-repeat bottom;
     background-size: cover;
   }
 
@@ -71,225 +77,186 @@
   }
 
   .hero-title {
-    font-size: 3.5rem;
-    font-weight: 800;
-    margin-bottom: 1.5rem;
-    animation: fadeInUp 0.8s ease-out;
-    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
-    line-height: 1.2;
+    font-size: 2.8rem;
+    font-weight: 600;
+    margin-bottom: 1.3rem;
+    animation: fadeInUp 0.7s ease-out;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
   }
 
   .hero-subtitle {
-    font-size: 1.25rem;
-    margin-bottom: 2.5rem;
-    opacity: 0.95;
-    animation: fadeInUp 0.8s ease-out 0.2s both;
-    line-height: 1.6;
+    font-size: 1.1rem;
+    margin-bottom: 2.2rem;
+    opacity: 0.92;
+    animation: fadeInUp 0.7s ease-out 0.15s both;
+    line-height: 1.7;
+    max-width: 580px;
   }
 
   .hero-buttons {
-    animation: fadeInUp 0.8s ease-out 0.4s both;
+    animation: fadeInUp 0.7s ease-out 0.3s both;
     display: flex;
-    gap: 1rem;
+    gap: 0.9rem;
     flex-wrap: wrap;
   }
 
   .hero-buttons .btn {
-    padding: 14px 35px;
-    font-size: 1.05rem;
-    border-radius: 50px;
-    font-weight: 600;
-    transition: all 0.3s ease;
+    padding: 12px 28px;
+    font-size: 0.95rem;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.25s ease;
   }
 
   @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(40px); }
+    from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Floating Animation for Hero Illustration */
   .hero-illustration img {
-    animation: float 6s ease-in-out infinite;
-    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.2));
+    animation: gentleFloat 10s ease-in-out infinite;
+    filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.1));
   }
 
-  @keyframes float {
+  @keyframes gentleFloat {
     0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-20px); }
+    50% { transform: translateY(-10px); }
   }
 
   /* Section Styles */
   section {
-    padding: 100px 0;
+    padding: 75px 0;
     position: relative;
   }
 
   .section-title {
-    font-size: 2.5rem;
-    font-weight: 800;
-    margin-bottom: 1rem;
-    position: relative;
-    display: inline-block;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    font-size: 2.1rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    color: var(--dark-color);
+    letter-spacing: -0.01em;
   }
 
   .section-title::after {
     content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 0;
-    width: 80px;
-    height: 5px;
-    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
-    border-radius: 10px;
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: var(--primary-color);
+    margin-top: 0.9rem;
+    border-radius: 2px;
   }
 
   .section-subtitle {
-    color: var(--secondary-color);
-    font-size: 1.15rem;
-    margin-bottom: 4rem;
-    max-width: 600px;
+    color: var(--light-text);
+    font-size: 1rem;
+    margin-bottom: 3.5rem;
+    max-width: 560px;
     margin-left: auto;
     margin-right: auto;
+    line-height: 1.7;
   }
 
   /* Services Section */
   .services-section {
-    background: linear-gradient(180deg, #fff 0%, #f8f9ff 100%);
+    background: var(--lighter-bg);
   }
 
   .service-card {
-    border: none;
-    border-radius: 20px;
-    box-shadow: var(--card-shadow);
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    transition: all 0.25s ease;
     height: 100%;
     overflow: hidden;
-    background: #fff;
+    background: var(--card-bg);
     position: relative;
-  }
-
-  .service-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 5px;
-    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
-    transform: scaleX(0);
-    transition: transform 0.4s ease;
-  }
-
-  .service-card:hover::before {
-    transform: scaleX(1);
   }
 
   .service-card:hover {
-    transform: translateY(-15px) scale(1.02);
-    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.25);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(74, 144, 226, 0.08);
+    border-color: var(--primary-light);
   }
 
   .service-icon {
-    width: 90px;
-    height: 90px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    border-radius: 20px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 2.2rem;
+    font-size: 1.5rem;
     color: #fff;
-    margin: 0 auto 1.5rem;
-    position: relative;
-    transition: all 0.4s ease;
-    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    margin: 0 auto 1.3rem;
+    transition: transform 0.25s ease;
   }
 
   .service-card:hover .service-icon {
-    transform: rotate(360deg) scale(1.1);
-    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+    transform: scale(1.08);
   }
 
   .service-card .card-title {
-    font-weight: 700;
+    font-weight: 600;
     color: var(--dark-color);
-    margin-bottom: 1rem;
+    margin-bottom: 0.9rem;
+    font-size: 1.15rem;
   }
 
   .service-card .card-text {
     line-height: 1.7;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.3rem;
+    color: var(--text-color);
+    font-size: 0.95rem;
   }
 
   /* Plans Section */
   .plans-section {
-    background: linear-gradient(180deg, #f8f9ff 0%, #fff 100%);
+    background: #fff;
   }
 
   .plan-card {
-    border: 2px solid #e9ecef;
-    border-radius: 25px;
-    transition: all 0.4s ease;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    transition: all 0.25s ease;
     height: 100%;
-    background: #fff;
+    background: var(--card-bg);
     overflow: hidden;
     position: relative;
-  }
-
-  .plan-card::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: linear-gradient(45deg, transparent, rgba(102, 126, 234, 0.1), transparent);
-    transform: rotate(45deg);
-    transition: all 0.6s ease;
-  }
-
-  .plan-card:hover::before {
-    left: 100%;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   }
 
   .plan-card:hover {
     border-color: var(--primary-color);
-    box-shadow: 0 20px 60px rgba(13, 110, 253, 0.2);
-    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 8px 20px rgba(74, 144, 226, 0.1);
+    transform: translateY(-5px);
   }
 
   .plan-card.featured {
     border-color: var(--primary-color);
-    background: linear-gradient(180deg, #f8f9ff 0%, #fff 100%);
-    box-shadow: 0 15px 50px rgba(102, 126, 234, 0.2);
-    transform: scale(1.05);
+    background: linear-gradient(180deg, #f6f9fc 0%, #fff 100%);
+    box-shadow: 0 4px 12px rgba(74, 144, 226, 0.12);
   }
 
   .plan-badge {
     position: absolute;
-    top: -15px;
-    right: 30px;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    top: 16px;
+    right: 16px;
+    background: var(--primary-color);
     color: #fff;
-    padding: 8px 25px;
-    border-radius: 25px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    padding: 5px 14px;
+    border-radius: 16px;
+    font-size: 0.75rem;
+    font-weight: 500;
     z-index: 1;
   }
 
   .plan-price {
-    font-size: 3rem;
-    font-weight: 800;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--dark-color);
   }
 
   .plan-features {
@@ -298,16 +265,15 @@
   }
 
   .plan-features li {
-    padding: 1rem 0;
-    border-bottom: 1px solid #f0f0f0;
-    transition: all 0.3s ease;
-    position: relative;
-    padding-right: 30px;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-color);
+    transition: padding-left 0.2s ease;
+    color: var(--text-color);
+    font-size: 0.95rem;
   }
 
   .plan-features li:hover {
-    padding-right: 35px;
-    color: var(--primary-color);
+    padding-left: 4px;
   }
 
   .plan-features li:last-child {
@@ -315,52 +281,54 @@
   }
 
   .plan-features i {
-    color: #28a745;
-    margin-left: 10px;
-    font-size: 1.1rem;
+    color: var(--success-color);
+    margin-left: 8px;
+    font-size: 0.9rem;
   }
 
   /* News Section */
   .news-section {
-    background: #fff;
+    background: var(--lighter-bg);
   }
 
   .news-card {
-    border: none;
-    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
     overflow: hidden;
-    box-shadow: var(--card-shadow);
-    transition: all 0.4s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    transition: all 0.25s ease;
     height: 100%;
-    background: #fff;
+    background: var(--card-bg);
   }
 
   .news-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 25px 60px rgba(102, 126, 234, 0.2);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
+    border-color: var(--primary-light);
   }
 
   .news-image {
-    height: 220px;
+    height: 180px;
     object-fit: cover;
     width: 100%;
     transition: transform 0.4s ease;
   }
 
   .news-card:hover .news-image {
-    transform: scale(1.1);
+    transform: scale(1.04);
   }
 
   .news-date {
-    font-size: 0.9rem;
-    color: var(--secondary-color);
-    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--light-text);
+    font-weight: 400;
   }
 
   .news-card .card-title {
-    font-weight: 700;
+    font-weight: 600;
     color: var(--dark-color);
-    transition: color 0.3s ease;
+    transition: color 0.25s ease;
+    font-size: 1.08rem;
   }
 
   .news-card:hover .card-title {
@@ -369,11 +337,11 @@
 
   /* CTA Section */
   .cta-section {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    background: linear-gradient(135deg, #5a9fd4 0%, #6ba3e8 100%);
     color: #fff;
-    padding: 100px 0;
-    margin: 100px 0;
-    border-radius: 30px;
+    padding: 65px 0;
+    margin: 70px 0;
+    border-radius: 16px;
     position: relative;
     overflow: hidden;
   }
@@ -381,25 +349,12 @@
   .cta-section::before {
     content: '';
     position: absolute;
-    top: -50%;
-    right: -20%;
-    width: 600px;
-    height: 600px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 50%;
-    animation: float 8s ease-in-out infinite;
-  }
-
-  .cta-section::after {
-    content: '';
-    position: absolute;
-    bottom: -30%;
-    left: -10%;
+    top: -30%;
+    right: -12%;
     width: 400px;
     height: 400px;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.06);
     border-radius: 50%;
-    animation: float 10s ease-in-out infinite reverse;
   }
 
   .cta-content {
@@ -409,45 +364,27 @@
 
   /* Buttons */
   .btn {
-    padding: 14px 35px;
-    border-radius: 50px;
-    font-weight: 600;
-    transition: all 0.3s ease;
+    padding: 11px 26px;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.25s ease;
     border: none;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .btn::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.3);
-    transform: translate(-50%, -50%);
-    transition: width 0.6s, height 0.6s;
-  }
-
-  .btn:hover::before {
-    width: 300px;
-    height: 300px;
+    font-size: 0.93rem;
   }
 
   .btn-primary {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    background: var(--primary-color);
+    color: #fff;
   }
 
   .btn-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(74, 144, 226, 0.2);
   }
 
   .btn-outline-primary {
-    border: 2px solid var(--primary-color);
+    border: 1.5px solid var(--primary-color);
     color: var(--primary-color);
     background: transparent;
   }
@@ -455,39 +392,39 @@
   .btn-outline-primary:hover {
     background: var(--primary-color);
     color: #fff;
-    transform: translateY(-3px);
+    transform: translateY(-1px);
   }
 
   .btn-light {
     background: #fff;
     color: var(--primary-color);
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
   }
 
   .btn-light:hover {
-    background: #f8f9fa;
-    transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    background: #fafbfc;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
   }
 
   .btn-outline-light {
-    border: 2px solid #fff;
+    border: 1.5px solid rgba(255, 255, 255, 0.8);
     color: #fff;
     background: transparent;
   }
 
   .btn-outline-light:hover {
-    background: #fff;
-    color: var(--primary-color);
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #fff;
+    transform: translateY(-1px);
   }
 
   /* Responsive */
   @media (max-width: 768px) {
-    .hero-title { font-size: 2.5rem; }
-    .section-title { font-size: 2rem; }
-    .hero-section { padding: 80px 0 100px; }
-    section { padding: 60px 0; }
-    .plan-card.featured { transform: scale(1); }
+    .hero-title { font-size: 2rem; }
+    .section-title { font-size: 1.75rem; }
+    .hero-section { padding: 60px 0 80px; }
+    section { padding: 50px 0; }
+    .plan-card.featured { transform: none; }
     .hero-buttons { flex-direction: column; width: 100%; }
     .hero-buttons .btn { width: 100%; }
   }
@@ -497,8 +434,29 @@
 
   /* Selection Color */
   ::selection {
-    background: var(--primary-color);
+    background: var(--primary-light);
     color: #fff;
+  }
+
+  /* Better Typography */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    color: var(--dark-color);
+  }
+
+  p {
+    line-height: 1.7;
+  }
+
+  /* Focus States */
+  a:focus, button:focus, .btn:focus {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 2px;
+  }
+
+  /* Smooth Card Backgrounds */
+  .card-body {
+    padding: 1.8rem;
   }
 </style>
 </head>
@@ -519,11 +477,13 @@
           </a>
         </div>
       </div>
-      <div class="col-lg-6 text-center d-none d-lg-block">
-        <div class="hero-illustration">
-          <img src="/assets/img/hero-illustration.svg" alt="Hero" class="img-fluid" style="max-width: 500px;">
-        </div>
-      </div>
+    <div class="col-lg-6 text-center d-none d-lg-block">
+  <div class="hero-illustration">
+    <div style="font-size: 280px; color: rgba(255,255,255,0.3);">
+      <i class="fas fa-server"></i>
+    </div>
+  </div>
+</div>
     </div>
   </div>
 </section>
@@ -539,21 +499,21 @@
       <?php foreach (array_slice($services, 0, 6) as $service): ?>
       <div class="col-md-6 col-lg-4">
         <div class="card service-card">
-          <div class="card-body text-center p-4">
+          <div class="card-body text-center">
             <div class="service-icon">
               <i class="<?= htmlspecialchars($service['icon'] ?? 'fas fa-cog') ?>"></i>
             </div>
-            <h4 class="card-title mb-3"><?= htmlspecialchars($service['title']) ?></h4>
-            <p class="card-text text-muted"><?= htmlspecialchars($service['summary'] ?? '') ?></p>
-            <a href="/service/<?= htmlspecialchars($service['slug']) ?>" class="btn btn-primary btn-sm mt-3">
-              Learn More <i class="fas fa-arrow-right ms-2"></i>
+            <h4 class="card-title"><?= htmlspecialchars($service['title']) ?></h4>
+            <p class="card-text"><?= htmlspecialchars($service['summary'] ?? '') ?></p>
+            <a href="/service/<?= htmlspecialchars($service['slug']) ?>" class="btn btn-primary btn-sm mt-2">
+              Learn More <i class="fas fa-arrow-right ms-1"></i>
             </a>
           </div>
         </div>
       </div>
       <?php endforeach; ?>
     </div>
-    <div class="text-center mt-5">
+    <div class="text-center mt-4">
       <a href="/services" class="btn btn-outline-primary btn-lg">
         View All Services <i class="fas fa-arrow-right ms-2"></i>
       </a>
@@ -574,7 +534,7 @@
       <div class="col-md-6 col-lg-4">
         <div class="card plan-card <?= $plan['is_featured'] ? 'featured' : '' ?> position-relative">
           <?php if (!empty($plan['is_featured'])): ?><span class="plan-badge">Most Popular</span><?php endif; ?>
-          <div class="card-body text-center p-4">
+          <div class="card-body text-center">
             <h3 class="card-title mb-3"><?= htmlspecialchars($plan['name']) ?></h3>
             <div class="plan-price mb-1">$<?= number_format((float)$plan['price'], 2) ?></div>
             <p class="text-muted mb-4">/ <?= htmlspecialchars($plan['period']) ?></p>
@@ -589,15 +549,15 @@
                   <li><i class="fas fa-check-circle"></i> <?= htmlspecialchars($f) ?></li>
               <?php endforeach; endif; ?>
             </ul>
-            <a href="/server-plans" class="btn btn-primary w-100 mt-4">
-              Get Started <i class="fas fa-arrow-right ms-2"></i>
+            <a href="/server-plans" class="btn btn-primary w-100 mt-3">
+              Get Started <i class="fas fa-arrow-right ms-1"></i>
             </a>
           </div>
         </div>
       </div>
       <?php endforeach; ?>
     </div>
-    <div class="text-center mt-5">
+    <div class="text-center mt-4">
       <a href="/server-plans" class="btn btn-outline-primary btn-lg">
         View All Plans <i class="fas fa-arrow-right ms-2"></i>
       </a>
@@ -621,21 +581,21 @@
             <img src="<?= htmlspecialchars($article['cover_image_path']) ?>" class="news-image" alt="<?= htmlspecialchars($article['title']) ?>">
           <?php else: ?>
             <div class="news-image bg-light d-flex align-items-center justify-content-center">
-              <i class="fas fa-newspaper fa-3x text-muted"></i>
+              <i class="fas fa-newspaper fa-2x text-muted"></i>
             </div>
           <?php endif; ?>
           <div class="card-body d-flex flex-column">
             <p class="news-date mb-2">
-              <i class="far fa-calendar me-2"></i>
+              <i class="far fa-calendar me-1"></i>
               <?= !empty($article['published_at']) ? date('M d, Y', strtotime($article['published_at'])) : '' ?>
             </p>
             <h5 class="card-title"><?= htmlspecialchars($article['title']) ?></h5>
-            <p class="card-text text-muted">
-              <?= htmlspecialchars(mb_strimwidth((string)($article['summary'] ?? ''), 0, 100, '...')) ?>
+            <p class="card-text">
+              <?= htmlspecialchars(mb_strimwidth((string)($article['summary'] ?? ''), 0, 95, '...')) ?>
             </p>
             <div class="mt-auto">
               <a href="/news/<?= htmlspecialchars($article['slug']) ?>" class="btn btn-outline-primary btn-sm">
-                Read More <i class="fas fa-arrow-right ms-2"></i>
+                Read More <i class="fas fa-arrow-right ms-1"></i>
               </a>
             </div>
           </div>
@@ -643,7 +603,7 @@
       </div>
       <?php endforeach; ?>
     </div>
-    <div class="text-center mt-5">
+    <div class="text-center mt-4">
       <a href="/news" class="btn btn-outline-primary btn-lg">
         View All News <i class="fas fa-arrow-right ms-2"></i>
       </a>
@@ -655,8 +615,8 @@
 <div class="container">
   <section class="cta-section">
     <div class="cta-content text-center px-4">
-      <h2 class="display-5 fw-bold mb-3">Need a Custom Solution?</h2>
-      <p class="lead mb-4">Tell us what you need and we'll craft the perfect plan for you.</p>
+      <h2 class="display-6 fw-bold mb-3">Need a Custom Solution?</h2>
+      <p class="lead mb-4 opacity-90">Tell us what you need and we'll craft the perfect plan for you.</p>
       <div class="d-flex justify-content-center gap-3 flex-wrap">
         <a href="/contact" class="btn btn-light btn-lg">
           <i class="fas fa-envelope me-2"></i>Contact Us

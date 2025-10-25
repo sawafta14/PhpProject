@@ -21,224 +21,176 @@ function menu_children_exec(PDOStatement $st, int $pid): array {
 ?>
 
 <style>
-  /* Modern Navbar Styles */
+  /* Soft Navbar Styles */
   .modern-navbar {
-    background: rgba(26, 26, 46, 0.95);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
-    padding: 1rem 0;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    padding: 0.8rem 0;
     transition: all 0.3s ease;
     position: sticky;
     top: 0;
     z-index: 1000;
-    border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+    border-bottom: 1px solid #e4e7eb;
   }
 
   .modern-navbar.scrolled {
-    background: rgba(26, 26, 46, 0.98);
-    padding: 0.5rem 0;
-    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   }
 
   .modern-navbar .navbar-brand {
-    font-size: 1.75rem;
-    font-weight: 800;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    transition: all 0.3s ease;
-    position: relative;
-    padding: 0.5rem 1rem;
-  }
-
-  .modern-navbar .navbar-brand::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #667eea, #764ba2);
-    transition: width 0.3s ease;
-    border-radius: 2px;
-  }
-
-  .modern-navbar .navbar-brand:hover::before {
-    width: 100%;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #2c3e50;
+    transition: all 0.25s ease;
+    padding: 0.4rem 0.8rem;
+    letter-spacing: -0.01em;
   }
 
   .modern-navbar .navbar-brand:hover {
-    transform: scale(1.05);
+    color: #4a90e2;
+    transform: translateX(2px);
+  }
+
+  .modern-navbar .navbar-brand i {
+    color: #4a90e2;
+    margin-left: 0.4rem;
   }
 
   /* Nav Links */
   .modern-navbar .nav-link {
-    color: rgba(255, 255, 255, 0.9);
-    font-weight: 600;
-    padding: 0.75rem 1.25rem;
-    margin: 0 0.25rem;
-    border-radius: 8px;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .modern-navbar .nav-link::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.2), transparent);
-    transition: left 0.5s ease;
-  }
-
-  .modern-navbar .nav-link:hover::before {
-    left: 100%;
+    color: #5a6c7d;
+    font-weight: 500;
+    padding: 0.6rem 1rem;
+    margin: 0 0.15rem;
+    border-radius: 6px;
+    transition: all 0.25s ease;
+    font-size: 0.95rem;
   }
 
   .modern-navbar .nav-link:hover {
-    color: #fff;
-    background: rgba(102, 126, 234, 0.15);
-    transform: translateY(-2px);
+    color: #2c3e50;
+    background: #f5f7fa;
   }
 
   .modern-navbar .nav-link.active {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: #fff;
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    background: #f0f4f8;
+    color: #4a90e2;
+    font-weight: 600;
   }
 
   /* Dropdown Menu */
   .modern-navbar .dropdown-menu {
-    background: rgba(26, 26, 46, 0.98);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(102, 126, 234, 0.2);
-    border-radius: 12px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-    padding: 0.75rem 0;
-    margin-top: 0.5rem;
-    min-width: 220px;
-    animation: dropdownFadeIn 0.3s ease;
-  }
-
-  @keyframes dropdownFadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(-10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    background: #ffffff;
+    border: 1px solid #e4e7eb;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 0.5rem 0;
+    margin-top: 0.4rem;
+    min-width: 200px;
   }
 
   .modern-navbar .dropdown-item {
-    color: rgba(255, 255, 255, 0.9);
-    padding: 0.75rem 1.5rem;
+    color: #5a6c7d;
+    padding: 0.6rem 1.2rem;
     font-weight: 500;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
+    transition: all 0.2s ease;
+    font-size: 0.93rem;
   }
 
-  .modern-navbar .dropdown-item::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 3px;
-    height: 0;
-    background: linear-gradient(180deg, #667eea, #764ba2);
-    transition: height 0.3s ease;
-  }
-
-  .modern-navbar .dropdown-item:hover::before {
-    height: 100%;
+  .modern-navbar .dropdown-item i {
+    color: #8895a7;
+    font-size: 0.85rem;
+    transition: transform 0.2s ease;
   }
 
   .modern-navbar .dropdown-item:hover {
-    background: rgba(102, 126, 234, 0.15);
-    color: #fff;
-    padding-right: 1.75rem;
+    background: #f5f7fa;
+    color: #4a90e2;
+    padding-right: 1.4rem;
+  }
+
+  .modern-navbar .dropdown-item:hover i {
+    transform: translateX(-2px);
+    color: #4a90e2;
   }
 
   .modern-navbar .dropdown-item:active {
-    background: rgba(102, 126, 234, 0.25);
+    background: #f0f4f8;
   }
 
   /* Auth Buttons */
   .modern-navbar .btn-auth {
-    padding: 0.6rem 1.5rem;
-    border-radius: 25px;
-    font-weight: 600;
-    transition: all 0.3s ease;
-    margin-right: 0.5rem;
-    border: 2px solid transparent;
+    padding: 0.55rem 1.3rem;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.25s ease;
+    margin-right: 0.4rem;
+    font-size: 0.93rem;
   }
 
   .modern-navbar .btn-login {
     background: transparent;
-    border-color: #667eea;
-    color: #667eea;
+    border: 1.5px solid #4a90e2;
+    color: #4a90e2;
   }
 
   .modern-navbar .btn-login:hover {
-    background: #667eea;
+    background: #4a90e2;
     color: #fff;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(74, 144, 226, 0.25);
   }
 
   .modern-navbar .btn-logout {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #4a90e2;
     color: #fff;
     border: none;
   }
 
   .modern-navbar .btn-logout:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.5);
+    background: #357abd;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(74, 144, 226, 0.3);
   }
 
   .modern-navbar .btn-admin {
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    background: #5dade2;
     color: #fff;
     border: none;
   }
 
   .modern-navbar .btn-admin:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 20px rgba(240, 147, 251, 0.5);
+    background: #4a90e2;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(93, 173, 226, 0.3);
   }
 
   /* Navbar Toggler */
   .modern-navbar .navbar-toggler {
-    border: 2px solid rgba(102, 126, 234, 0.5);
-    border-radius: 8px;
-    padding: 0.5rem 0.75rem;
-    transition: all 0.3s ease;
+    border: 1.5px solid #cbd5e0;
+    border-radius: 6px;
+    padding: 0.4rem 0.6rem;
+    transition: all 0.25s ease;
   }
 
   .modern-navbar .navbar-toggler:hover {
-    border-color: #667eea;
-    background: rgba(102, 126, 234, 0.1);
+    border-color: #4a90e2;
+    background: #f5f7fa;
   }
 
   .modern-navbar .navbar-toggler:focus {
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.25);
+    box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
   }
 
   .modern-navbar .navbar-toggler-icon {
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(102, 126, 234, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(90, 108, 125, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
   }
 
   /* Dropdown Toggle Arrow */
   .modern-navbar .dropdown-toggle::after {
-    margin-right: 0.5rem;
-    transition: transform 0.3s ease;
+    margin-right: 0.4rem;
+    transition: transform 0.25s ease;
+    border-top-color: #8895a7;
   }
 
   .modern-navbar .dropdown-toggle[aria-expanded="true"]::after {
@@ -248,65 +200,60 @@ function menu_children_exec(PDOStatement $st, int $pid): array {
   /* Badge for Admin */
   .admin-badge {
     display: inline-block;
-    padding: 0.25rem 0.75rem;
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    padding: 0.2rem 0.6rem;
+    background: #5dade2;
     color: #fff;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    margin-right: 0.5rem;
-    animation: pulse 2s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% {
-      box-shadow: 0 0 0 0 rgba(240, 147, 251, 0.7);
-    }
-    50% {
-      box-shadow: 0 0 0 8px rgba(240, 147, 251, 0);
-    }
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-left: 0.4rem;
   }
 
   /* Responsive */
   @media (max-width: 991px) {
     .modern-navbar .navbar-collapse {
-      background: rgba(26, 26, 46, 0.98);
-      margin-top: 1rem;
-      padding: 1rem;
-      border-radius: 12px;
-      border: 1px solid rgba(102, 126, 234, 0.2);
+      background: #fafbfc;
+      margin-top: 0.8rem;
+      padding: 0.8rem;
+      border-radius: 8px;
+      border: 1px solid #e4e7eb;
     }
 
     .modern-navbar .nav-link {
-      margin: 0.25rem 0;
+      margin: 0.2rem 0;
     }
 
     .modern-navbar .dropdown-menu {
-      background: rgba(40, 40, 60, 0.98);
+      background: #f5f7fa;
       border: none;
-      margin-right: 1rem;
+      margin-right: 0.8rem;
+      box-shadow: none;
     }
 
     .modern-navbar .btn-auth {
       width: 100%;
-      margin: 0.25rem 0;
+      margin: 0.2rem 0;
     }
   }
 
-  /* Smooth Animations */
-  @media (prefers-reduced-motion: reduce) {
-    .modern-navbar,
-    .modern-navbar * {
-      animation: none !important;
-      transition: none !important;
-    }
+  /* Icon sizes */
+  .modern-navbar .nav-link i,
+  .modern-navbar .btn-auth i {
+    font-size: 0.9rem;
+  }
+
+  /* Smooth transitions */
+  .modern-navbar * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 </style>
 
-<nav class="navbar navbar-expand-lg navbar-dark modern-navbar">
+<nav class="navbar navbar-expand-lg modern-navbar">
   <div class="container">
     <a class="navbar-brand" href="/">
-      <i class="fas fa-bolt me-2"></i>TechCo
+      <i class="fas fa-cube"></i>
+      TechCo
     </a>
     
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -346,8 +293,9 @@ function menu_children_exec(PDOStatement $st, int $pid): array {
         <?php if (Auth::isAdmin()): ?>
           <li class="nav-item">
             <a class="nav-link btn-auth btn-admin" href="/admin">
-              <span class="admin-badge">Admin</span>
-              <i class="fas fa-shield-halved me-1"></i> admin
+              <i class="fas fa-shield-halved me-1"></i> 
+              Admin
+              <span class="admin-badge">Panel</span>
             </a>
           </li>
         <?php endif; ?>
@@ -355,13 +303,13 @@ function menu_children_exec(PDOStatement $st, int $pid): array {
         <?php if (Auth::check()): ?>
           <li class="nav-item">
             <a class="nav-link btn-auth btn-logout" href="/logout">
-              <i class="fas fa-sign-out-alt me-1"></i> logout
+              <i class="fas fa-sign-out-alt me-1"></i> Logout
             </a>
           </li>
         <?php else: ?>
           <li class="nav-item">
             <a class="nav-link btn-auth btn-login" href="/login">
-              <i class="fas fa-sign-in-alt me-1"></i> login
+              <i class="fas fa-sign-in-alt me-1"></i> Login
             </a>
           </li>
         <?php endif; ?>
@@ -372,33 +320,37 @@ function menu_children_exec(PDOStatement $st, int $pid): array {
 
 <script>
 // Add scroll effect to navbar
+let lastScrollTop = 0;
 window.addEventListener('scroll', function() {
   const navbar = document.querySelector('.modern-navbar');
-  if (window.scrollY > 50) {
+  const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+  
+  if (scrollTop > 20) {
     navbar.classList.add('scrolled');
   } else {
     navbar.classList.remove('scrolled');
   }
-});
-
-// Close dropdown when clicking outside
-document.addEventListener('click', function(event) {
-  const dropdowns = document.querySelectorAll('.dropdown-menu.show');
-  dropdowns.forEach(function(dropdown) {
-    if (!dropdown.parentElement.contains(event.target)) {
-      const toggle = dropdown.previousElementSibling;
-      if (toggle) {
-        toggle.click();
-      }
-    }
-  });
+  
+  lastScrollTop = scrollTop;
 });
 
 // Active link detection
 const currentPath = window.location.pathname;
 document.querySelectorAll('.modern-navbar .nav-link').forEach(function(link) {
-  if (link.getAttribute('href') === currentPath) {
+  const href = link.getAttribute('href');
+  if (href === currentPath || (href !== '/' && currentPath.startsWith(href))) {
     link.classList.add('active');
   }
+});
+
+// Close mobile menu when clicking a link
+document.querySelectorAll('.modern-navbar .nav-link').forEach(function(link) {
+  link.addEventListener('click', function() {
+    const navbar = document.querySelector('.navbar-collapse');
+    if (navbar.classList.contains('show')) {
+      const toggler = document.querySelector('.navbar-toggler');
+      toggler.click();
+    }
+  });
 });
 </script>
