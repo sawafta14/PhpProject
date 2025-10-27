@@ -12,7 +12,7 @@ class AuthController {
                 header('Location: /admin');
                 exit;
             }
-            $error = 'بيانات الدخول غير صحيحة.';
+            $error = 'error';
             render('auth/login', compact('error'));
             return;
         }

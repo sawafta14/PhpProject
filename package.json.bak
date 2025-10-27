@@ -1,0 +1,25 @@
+{
+  "name": "techco",
+  "private": true,
+  "devDependencies": {
+    "bootstrap": "^5.3.8",
+    "cssnano": "^7.1.1",
+    "postcss": "^8.5.6",
+    "postcss-cli": "^11.0.1",
+    "rtlcss": "^4.3.0",
+    "sass": "^1.93.2"
+  },
+  "scripts": {
+    "build:bootstrap": "sass scss/bootstrap-compile.scss:public/assets/css/bootstrap.min.css --style=compressed",
+    "build:css": "sass scss/site.scss:public/assets/css/site.css --style=compressed",
+    "build:rtl:bootstrap": "postcss public/assets/css/bootstrap.min.css --use rtlcss cssnano -o public/assets/css/bootstrap.rtl.min.css",
+    "build:rtl:site": "postcss public/assets/css/site.css --use rtlcss cssnano -o public/assets/css/site.rtl.css",
+    "copy:js": "node scripts/copy-bootstrap.js",
+    "build": "npm run build:bootstrap && npm run build:css && npm run build:rtl:bootstrap && npm run build:rtl:site && npm run copy:js",
+    "watch": "sass --watch scss:public/assets/css"
+  },
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "dependencies": {}
+}

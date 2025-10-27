@@ -14,7 +14,7 @@ return [
     ],
   ],
 
-  // ========= Media =========
+  // ========= Media (Upload Only) =========
   'media' => [
     'title' => 'Media',
     'singular' => 'Media Item',
@@ -23,10 +23,18 @@ return [
     'order' => 'id DESC',
     'list' => ['id','file_name','file_path','mime_type','created_at'],
     'fields' => [
-      'file_name' => ['label'=>'File Name','type'=>'text'],
-      'file_path' => ['label'=>'File Path','type'=>'text'],
-      'mime_type' => ['label'=>'MIME Type','type'=>'text'],
-      'created_at'=> ['label'=>'Created At','type'=>'text','auto'=>true],
+  
+      'file' => [
+        'label'   => 'Upload file',
+        'type'    => 'file',
+        'virtual' => true,
+        'accept'  => 'image/*,video/*,application/pdf'
+      ],
+   
+      'file_name'  => ['label'=>'File Name','type'=>'text','auto'=>true],
+      'file_path'  => ['label'=>'File Path','type'=>'text','auto'=>true],
+      'mime_type'  => ['label'=>'MIME Type','type'=>'text','auto'=>true],
+      'created_at' => ['label'=>'Created At','type'=>'text','auto'=>true],
     ],
   ],
 
@@ -40,7 +48,18 @@ return [
     'list' => ['id','menu_key','title','url','parent_id','sort_order','is_active'],
     'fields' => [
       'menu_key'   => ['label'=>'Menu','type'=>'select','options'=>['header'=>'header','footer'=>'footer']],
-      'parent_id'  => ['label'=>'Parent (Optional)','type'=>'text'],
+      'parent_id'  => [
+        'label'=>'Parent (Optional)',
+        'type'=>'select',
+        'source'=>[
+          'table'=>'menu_items',
+          'value'=>'id',
+          'label'=>"CONCAT(title,' (#',id,')')",
+          'where'=>"is_active=1",
+          'order'=>'sort_order, id'
+        ],
+        'nullable'=>true
+      ],
       'title'      => ['label'=>'Title','type'=>'text'],
       'url'        => ['label'=>'URL','type'=>'text'],
       'sort_order' => ['label'=>'Order','type'=>'text'],
@@ -60,7 +79,23 @@ return [
       'slug'         => ['label'=>'Slug','type'=>'text'],
       'title'        => ['label'=>'Title','type'=>'text'],
       'content'      => ['label'=>'Content','type'=>'textarea'],
-      'hero_image_id'=> ['label'=>'Hero Image (ID)','type'=>'text'],
+      'hero_image_id'=> [
+        'label'=>'Hero Image',
+        'type'=>'select_or_upload',
+        'source'=>[
+          'table'=>'media',
+          'value'=>'id',
+          'label'=>"CONCAT(file_name,' (',mime_type,')')",
+          'order'=>'id DESC'
+        ],
+        'upload'=>[
+          'input_name'=>'hero_image_file',
+          'dest'=>'/uploads',
+          'allowed'=>['image/jpeg','image/png','image/webp','image/gif'],
+          'max_bytes'=>2*1024*1024
+        ],
+        'nullable'=>true
+      ],
       'is_published' => ['label'=>'Published?','type'=>'bool'],
       'updated_at'   => ['label'=>'Last Updated','type'=>'text','auto'=>true],
     ],
@@ -79,7 +114,22 @@ return [
       'subtext'   => ['label'=>'Subtext','type'=>'text'],
       'cta_text'  => ['label'=>'Button Text','type'=>'text'],
       'cta_url'   => ['label'=>'Button URL','type'=>'text'],
-      'image_id'  => ['label'=>'Image (ID)','type'=>'text'],
+      'image_id'  => [
+        'label'=>'Image',
+        'type'=>'select_or_upload',
+        'source'=>[
+          'table'=>'media','value'=>'id',
+          'label'=>"file_name",
+          'order'=>'id DESC'
+        ],
+        'upload'=>[
+          'input_name'=>'slide_image_file',
+          'dest'=>'/uploads',
+          'allowed'=>['image/jpeg','image/png','image/webp','image/gif'],
+          'max_bytes'=>2*1024*1024
+        ],
+        'nullable'=>true
+      ],
       'sort_order'=> ['label'=>'Order','type'=>'text'],
       'is_active' => ['label'=>'Active?','type'=>'bool'],
     ],
@@ -97,7 +147,17 @@ return [
       'name'      => ['label'=>'Name','type'=>'text'],
       'slug'      => ['label'=>'Slug','type'=>'text'],
       'type'      => ['label'=>'Type','type'=>'select','options'=>['news'=>'news','service'=>'service']],
-      'parent_id' => ['label'=>'Parent (Optional)','type'=>'text'],
+      'parent_id' => [
+        'label'=>'Parent (Optional)',
+        'type'=>'select',
+        'source'=>[
+          'table'=>'categories',
+          'value'=>'id',
+          'label'=>"CONCAT(name,' (#',id,')')",
+          'order'=>'name ASC'
+        ],
+        'nullable'=>true
+      ],
     ],
   ],
 
@@ -115,8 +175,33 @@ return [
       'summary'      => ['label'=>'Summary','type'=>'text'],
       'content'      => ['label'=>'Content','type'=>'textarea'],
       'icon'         => ['label'=>'Icon','type'=>'text'],
-      'image_id'     => ['label'=>'Image (ID)','type'=>'text'],
-      'category_id'  => ['label'=>'Category (ID)','type'=>'text'],
+      'image_id'     => [
+        'label'=>'Image',
+        'type'=>'select_or_upload',
+        'source'=>[
+          'table'=>'media','value'=>'id',
+          'label'=>"CONCAT(file_name,' (',mime_type,')')",
+          'order'=>'id DESC'
+        ],
+        'upload'=>[
+          'input_name'=>'service_image_file',
+          'dest'=>'/uploads',
+          'allowed'=>['image/jpeg','image/png','image/webp','image/gif'],
+          'max_bytes'=>2*1024*1024
+        ],
+        'nullable'=>true
+      ],
+      'category_id'  => [
+        'label'=>'Category',
+        'type'=>'select',
+        'source'=>[
+          'table'=>'categories',
+          'value'=>'id',
+          'label'=>"CONCAT(name,' [',type,']')",
+          'order'=>'name ASC'
+        ],
+        'nullable'=>true
+      ],
       'is_published' => ['label'=>'Published?','type'=>'bool'],
       'created_at'   => ['label'=>'Created At','type'=>'text','auto'=>true],
       'updated_at'   => ['label'=>'Updated At','type'=>'text','auto'=>true],
@@ -159,9 +244,39 @@ return [
       'slug'         => ['label'=>'Slug','type'=>'text'],
       'summary'      => ['label'=>'Summary','type'=>'text'],
       'body'         => ['label'=>'Body','type'=>'textarea'],
-      'cover_image_id'=>['label'=>'Cover Image (ID)','type'=>'text'],
-      'author_id'    => ['label'=>'Author (ID)','type'=>'text'],
-      'published_at' => ['label'=>'Published At','type'=>'text'],
+      'cover_image_id'=>[
+        'label'=>'Cover Image',
+        'type'=>'select_or_upload',
+        'source'=>[
+          'table'=>'media','value'=>'id',
+          'label'=>"file_name",
+          'order'=>'id DESC'
+        ],
+        'upload'=>[
+          'input_name'=>'cover_image_file',
+          'dest'=>'/uploads',
+          'allowed'=>['image/jpeg','image/png','image/webp','image/gif'],
+          'max_bytes'=>2*1024*1024
+        ],
+        'nullable'=>true
+      ],
+      'author_id'    => [
+        'label'=>'Author',
+        'type'=>'select',
+        'source'=>[
+          'table'=>'users',
+          'value'=>'id',
+          'label'=>"CONCAT(full_name,' <',email,'>')",
+          'order'=>'full_name ASC'
+        ],
+        'nullable'=>true
+      ],
+     
+      'published_at' => [
+        'label'=>'Published At',
+        'type'=>'date',
+        'default'=> date('Y-m-d')
+      ],
       'is_published' => ['label'=>'Published?','type'=>'bool'],
       'created_at'   => ['label'=>'Created At','type'=>'text','auto'=>true],
       'updated_at'   => ['label'=>'Updated At','type'=>'text','auto'=>true],
@@ -211,7 +326,7 @@ return [
     'fields' => [
       'full_name'     => ['label'=>'Full Name','type'=>'text'],
       'email'         => ['label'=>'Email','type'=>'text'],
-      'password_hash' => ['label'=>'Password Hash','type'=>'text'],
+     'password'  => ['label'=>'Password','type'=>'password'],
       'is_active'     => ['label'=>'Active?','type'=>'bool'],
       'created_at'    => ['label'=>'Created At','type'=>'text','auto'=>true],
     ],
@@ -226,8 +341,20 @@ return [
     'order' => 'user_id, role_id',
     'list' => ['user_id','role_id'],
     'fields' => [
-      'user_id' => ['label'=>'User ID','type'=>'text'],
-      'role_id' => ['label'=>'Role ID','type'=>'text'],
+      'user_id' => [
+        'label'=>'User',
+        'type'=>'select',
+        'source'=>[
+          'table'=>'users','value'=>'id','label'=>"CONCAT(full_name,' <',email,'>')",'order'=>'full_name ASC'
+        ]
+      ],
+      'role_id' => [
+        'label'=>'Role',
+        'type'=>'select',
+        'source'=>[
+          'table'=>'roles','value'=>'id','label'=>"CONCAT(label,' (',name,')')",'order'=>'id DESC'
+        ]
+      ],
     ],
   ],
 
@@ -240,8 +367,20 @@ return [
     'order' => 'post_id, category_id',
     'list' => ['post_id','category_id'],
     'fields' => [
-      'post_id'     => ['label'=>'Post ID','type'=>'text'],
-      'category_id' => ['label'=>'Category ID','type'=>'text'],
+      'post_id' => [
+        'label'=>'News Post',
+        'type'=>'select',
+        'source'=>[
+          'table'=>'news_posts','value'=>'id','label'=>"title",'order'=>'id DESC'
+        ]
+      ],
+      'category_id' => [
+        'label'=>'Category',
+        'type'=>'select',
+        'source'=>[
+          'table'=>'categories','value'=>'id','label'=>"CONCAT(name,' [',type,']')",'order'=>'name ASC'
+        ]
+      ],
     ],
   ],
 ];

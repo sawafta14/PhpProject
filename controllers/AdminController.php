@@ -4,9 +4,13 @@ namespace App\Controllers;
 use App\Models\Auth;
 use App\Models\DB;
 
-class AdminController {
-    public function dashboard(): void {
-        Auth::requireAdmin();
+class AdminController
+{
+    public function dashboard(): void
+    {
+     
+        Auth::requirePermission('view_admin');
+
         $pdo = DB::pdo();
 
         $stats = [
@@ -15,7 +19,6 @@ class AdminController {
             'pages'             => (int)$pdo->query("SELECT COUNT(*) FROM pages")->fetchColumn(),
             'server_plans'      => (int)$pdo->query("SELECT COUNT(*) FROM server_plans")->fetchColumn(),
 
-          
             'users'             => (int)$pdo->query("SELECT COUNT(*) FROM users")->fetchColumn(),
             'roles'             => (int)$pdo->query("SELECT COUNT(*) FROM roles")->fetchColumn(),
             'categories'        => (int)$pdo->query("SELECT COUNT(*) FROM categories")->fetchColumn(),
